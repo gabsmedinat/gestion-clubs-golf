@@ -44,9 +44,13 @@ L'accès aux fonctions dépend du type d'employé.
        providerName="System.Data.SqlClient" />
    ```
 
-   Ouvrir `/Base de données` et remplacer `INSERER_ICI` par le nom de la base de données de votre projet :
-   USE `INSERER_ICI`
-   MotDePasse VARCHAR (255) NOT NULL CONSTRAINT DF_Utilisateur_MDP DEFAULT `INSERER_ICI`, --MDP par defaut (`INSERER_ICI`)
+   Dans le dossier `Base de données`, ouvrir `BASE DE DONNEES_TABLES.sql` et remplacer `INSERER_ICI` par le nom de la base de données de votre projet :
+
+   ```sql
+   USE [INSERER_ICI];
+   -- ...
+   MotDePasse VARCHAR(255) NOT NULL CONSTRAINT DF_Utilisateur_MDP DEFAULT 'INSERER_ICI', -- mot de passe par défaut
+   ```
 
 4. Ouvrir la solution dans Visual Studio et lancer l'application.
 

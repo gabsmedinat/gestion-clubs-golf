@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{6634CA21-E8DC-4993-A468-9C898341B091}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>clubs_golfs</RootNamespace>
+    <AssemblyName>clubs-golfs</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BCrypt-Net-Next">
+      <HintPath>..\packages\BCrypt.Net-Next.4.2.0\lib\net472\BCrypt-Net-Next.dll</HintPath>
+    </Reference>
+    <Reference Include="ExCSS, Version=4.2.3.0, Culture=neutral, PublicKeyToken=bdbe16be9b936b9a, processorArchitecture=MSIL">
+      <HintPath>..\packages\ExCSS.4.2.3\lib\netstandard2.0\ExCSS.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Common, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.DataVisualization, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.DataVisualization.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Design, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WinForms, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.SqlServer.Types, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.SqlServer.Types.14.0.314.76\lib\net40\Microsoft.SqlServer.Types.dll</HintPath>
+    </Reference>
+    <Reference Include="Svg, Version=3.4.0.0, Culture=neutral, PublicKeyToken=12a0bac221edeae2, processorArchitecture=MSIL">
+      <HintPath>..\packages\Svg.3.4.8\lib\net472\Svg.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AbonnementHelper.cs" />
+    <Compile Include="DataClasses1.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DataClasses1.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="frmAbonnement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAbonnement.Designer.cs">
+      <DependentUpon>frmAbonnement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmFicheEmploye.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmFicheEmploye.Designer.cs">
+      <DependentUpon>frmFicheEmploye.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmLstRapports.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmLstRapports.Designer.cs">
+      <DependentUpon>frmLstRapports.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmModificationPrixEtDepensesAbonnement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmModificationPrixEtDepensesAbonnement.Designer.cs">
+      <DependentUpon>frmModificationPrixEtDepensesAbonnement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmRapportDepensesParAbonnement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRapportDepensesParAbonnement.Designer.cs">
+      <DependentUpon>frmRapportDepensesParAbonnement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmRapportDepensesParAnnee.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRapportDepensesParAnnee.Designer.cs">
+      <DependentUpon>frmRapportDepensesParAnnee.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmRapportDepensesParEmploye.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRapportDepensesParEmploye.Designer.cs">
+      <DependentUpon>frmRapportDepensesParEmploye.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DemandeConfirmation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DemandeConfirmation.Designer.cs">
+      <DependentUpon>DemandeConfirmation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmInscriptionDepense.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInscriptionDepense.Designer.cs">
+      <DependentUpon>frmInscriptionDepense.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmMAJAbonne.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMAJAbonne.Designer.cs">
+      <DependentUpon>frmMAJAbonne.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmPartieDeGolfJouee.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPartieDeGolfJouee.Designer.cs">
+      <DependentUpon>frmPartieDeGolfJouee.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmMenu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMenu.Designer.cs">
+      <DependentUpon>frmMenu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmAuthentification.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAuthentification.Designer.cs">
+      <DependentUpon>frmAuthentification.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmAjouterEmploye.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAjouterEmploye.Designer.cs">
+      <DependentUpon>frmAjouterEmploye.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmGestionEmployés.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmGestionEmployés.Designer.cs">
+      <DependentUpon>frmGestionEmployés.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmRapportPartiesAbonnement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRapportPartiesAbonnement.Designer.cs">
+      <DependentUpon>frmRapportPartiesAbonnement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmRapportPartiesJoueesParTerrain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRapportPartiesJoueesParTerrain.Designer.cs">
+      <DependentUpon>frmRapportPartiesJoueesParTerrain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmRapportPartiesParAnnee.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRapportPartiesParAnnee.Designer.cs">
+      <DependentUpon>frmRapportPartiesParAnnee.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmReabonnement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReabonnement.Designer.cs">
+      <DependentUpon>frmReabonnement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmStatistiques.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmStatistiques.Designer.cs">
+      <DependentUpon>frmStatistiques.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LigneDepenseAbonnement.cs" />
+    <Compile Include="Models\AbonnementAffichage.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SqlServerTypes\Loader.cs" />
+    <Compile Include="Utilitaires.cs" />
+    <None Include="Resources\unplug.png" />
+    <None Include="Resources\badge-dollar-sign.png" />
+    <None Include="Resources\pen-line.png" />
+    <None Include="Resources\pencil-sparkles.png" />
+    <None Include="Resources\user-round-plus.png" />
+    <None Include="Resources\chart-no-axes-combined.png" />
+    <None Include="Resources\repeat.png" />
+    <None Include="Resources\square-arrow-right-exit.png" />
+    <None Include="Resources\ic_fluent_book_24_filled.png" />
+    <None Include="Resources\book-bookmark.png" />
+    <Content Include="Resources\chart-column-big.png" />
+    <Content Include="rptDepParAbonnement.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <None Include="DataClasses1.dbml.layout">
+      <DependentUpon>DataClasses1.dbml</DependentUpon>
+    </None>
+    <EmbeddedResource Include="frmAbonnement.resx">
+      <DependentUpon>frmAbonnement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmFicheEmploye.resx">
+      <DependentUpon>frmFicheEmploye.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmLstRapports.resx">
+      <DependentUpon>frmLstRapports.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmModificationPrixEtDepensesAbonnement.resx">
+      <DependentUpon>frmModificationPrixEtDepensesAbonnement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRapportDepensesParAbonnement.resx">
+      <DependentUpon>frmRapportDepensesParAbonnement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRapportDepensesParAnnee.resx">
+      <DependentUpon>frmRapportDepensesParAnnee.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRapportDepensesParEmploye.resx">
+      <DependentUpon>frmRapportDepensesParEmploye.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DemandeConfirmation.resx">
+      <DependentUpon>DemandeConfirmation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInscriptionDepense.resx">
+      <DependentUpon>frmInscriptionDepense.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMAJAbonne.resx">
+      <DependentUpon>frmMAJAbonne.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMenu.resx">
+      <DependentUpon>frmMenu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAuthentification.resx">
+      <DependentUpon>frmAuthentification.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAjouterEmploye.resx">
+      <DependentUpon>frmAjouterEmploye.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmGestionEmployés.resx">
+      <DependentUpon>frmGestionEmployés.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPartieDeGolfJouee.resx">
+      <DependentUpon>frmPartieDeGolfJouee.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRapportPartiesAbonnement.resx">
+      <DependentUpon>frmRapportPartiesAbonnement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRapportPartiesJoueesParTerrain.resx">
+      <DependentUpon>frmRapportPartiesJoueesParTerrain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRapportPartiesParAnnee.resx">
+      <DependentUpon>frmRapportPartiesParAnnee.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReabonnement.resx">
+      <DependentUpon>frmReabonnement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmStatistiques.resx">
+      <DependentUpon>frmStatistiques.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="DataClasses1.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>DataClasses1.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="LigneDepenseAbonnement.datasource" />
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Images\Bengala.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Gaspesie.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Goldmember.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Magog.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Mousquetaire.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Nostradamus.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\employees.png" />
+    <Content Include="SqlServerTypes\readme.htm" />
+    <Content Include="SqlServerTypes\x64\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x64\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
